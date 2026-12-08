@@ -2910,6 +2910,83 @@ footer {
     background: linear-gradient(var(--accent) 0 20px, #d9dde5 20px);
 }
 
+.hero-greeting {
+    position: relative;
+    width: fit-content;
+    margin: 0;
+    color: #596370;
+    font: 500 clamp(15px, 1.55vw, 19px)/1.5 Inter, "DM Sans", system-ui, sans-serif;
+    letter-spacing: -.025em;
+}
+
+.hero-greeting-measure,
+.hero-greeting-text {
+    display: block;
+}
+
+.hero-greeting-measure {
+    visibility: hidden;
+    position: static;
+    white-space: nowrap;
+}
+
+.hero-greeting-text {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: block;
+    white-space: nowrap;
+    color: var(--accent);
+    font-family: Inter, "DM Sans", "Noto Sans", "Noto Sans CJK SC", "Noto Sans Tamil", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+.hero-greeting-text[dir="rtl"] {
+    inset-inline-start: 0;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+.hero-name {
+    margin: 0;
+    color: #303641;
+    font: 600 clamp(17px, 1.8vw, 22px)/1.4 Inter, "DM Sans", system-ui, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.hero-introduction+.home-title {
+    margin-top: 0px;
+}
+
+.hero-greeting-text.is-changing {
+    animation: greetingSwap 1.5s ease both;
+}
+
+@keyframes greetingSwap {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    18%,
+    78% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-greeting-text.is-changing {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .home-kicker {
     display: inline-flex;
     align-items: center;
@@ -2932,7 +3009,7 @@ footer {
 }
 
 .home-title {
-    margin: 22px 0 18px;
+    margin: 22px 0 30px;
     font: 800 clamp(48px, 6.3vw, 82px)/.95 Inter, sans-serif;
     letter-spacing: -.075em;
     text-transform: none;
@@ -4499,7 +4576,7 @@ body {
 }
 
 /* Keep both skills groups under one section title with clear subgroup labels. */
-.skills-section > .skills-layout {
+.skills-section>.skills-layout {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
@@ -4580,13 +4657,13 @@ body {
 }
 
 @media (max-width: 900px) {
-    .skills-section > .skills-layout {
+    .skills-section>.skills-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 640px) {
-    .skills-section > .skills-layout {
+    .skills-section>.skills-layout {
         grid-template-columns: 1fr;
         gap: 12px;
     }

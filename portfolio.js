@@ -1,6 +1,31 @@
 import { projects } from './projects-data.js';
 
 (() => {
+    const greeting = document.querySelector('[data-hero-greeting]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (greeting && !reducedMotion.matches) {
+        const greetings = [
+            ['Hello', 'en'], ['Selamat sejahtera', 'ms'], ['你好', 'zh'], ['வணக்கம்', 'ta'],
+            ['Bonjour', 'fr'], ['Hallo', 'de'], ['Hola', 'es'], ['Hallo', 'nl'], ['Ciao', 'it'],
+            ['Γεια σου', 'el'], ['Hei', 'fi'], ['Hej', 'sv'], ['Hei', 'no'], ['Hej', 'da'],
+            ['Halló', 'is'], ['Привет', 'ru'], ['こんにちは', 'ja'], ['안녕하세요', 'ko'],
+            ['مرحباً', 'ar'], ['Olá', 'pt']
+        ];
+        let index = 0;
+        window.setInterval(() => {
+            index = (index + 1) % greetings.length;
+            const [text, language] = greetings[index];
+            greeting.classList.remove('is-changing');
+            greeting.textContent = `${text},`;
+            greeting.lang = language;
+            if (language === 'ar') greeting.setAttribute('dir', 'rtl');
+            else greeting.removeAttribute('dir');
+            // Restart the short entrance transition on each greeting.
+            void greeting.offsetWidth;
+            greeting.classList.add('is-changing');
+        }, 1700);
+    }
+
     const root = document.querySelector('[data-carousel]');
     if (!root) return;
 
@@ -226,13 +251,13 @@ import { projects } from './projects-data.js';
     let page = 0;
 
     const cardMarkup = (project) => {
-    const projectUrl = project.link?.trim();
-    const missingRepositoryTarget = projectUrl === '#contact' && /repository/i.test(project.linkText || '');
-    const projectLinkMarkup = projectUrl && !missingRepositoryTarget
-        ? `<a class="project-link" href="${projectUrl}" ${projectUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'}>${project.linkText || 'View project ↗'}</a>`
-        : '';
+        const projectUrl = project.link?.trim();
+        const missingRepositoryTarget = projectUrl === '#contact' && /repository/i.test(project.linkText || '');
+        const projectLinkMarkup = projectUrl && !missingRepositoryTarget
+            ? `<a class="project-link" href="${projectUrl}" ${projectUrl.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'}>${project.linkText || 'View project ↗'}</a>`
+            : '';
 
-    return `
+        return `
     <article class="project">
       <div class="project-top"><span>${project.category}</span><span>${project.number}</span></div>
       <div class="project-title-row"><h3>${project.name}</h3><span class="status ${project.statusClass}">${project.status}</span></div>
